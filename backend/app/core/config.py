@@ -2,12 +2,9 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 class Settings(BaseSettings):
     app_name: str = Field(default="Mini Enterprise Collaboration and Workflow Tool", alias="APP_NAME")
     api_v1_prefix: str = Field(default="/api/v1", alias="API_V1_PREFIX")
-
-    model_config = SettingsConfigDict(env_file=".env",env_file_encoding="utf-8", extra="ignore")
 
     database_url: str = Field(..., alias="DATABASE_URL",)
 
@@ -50,6 +47,8 @@ class Settings(BaseSettings):
     google_client_id: str | None = None
     google_client_secret: str | None = None
     google_redirect_uri: str | None = None
+    
+    model_config = SettingsConfigDict(env_file=".env",env_file_encoding="utf-8", extra="ignore")
 
     @property
     def cors_origins_list(self) -> list[str]:
