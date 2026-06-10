@@ -52,6 +52,7 @@ def require_roles(*roles):
 
     return checker
 
+#END USER VERIFY
 def require_end_user(user=Depends(get_current_user)):
     if user.role != UserRole.user:
         raise HTTPException(
